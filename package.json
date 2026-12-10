@@ -1,0 +1,9 @@
+{
+  "name": "shopkart",
+  "version": "1.0.0",
+  "description": "ShopKart full-stack e-commerce web application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

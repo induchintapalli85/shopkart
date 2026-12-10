@@ -1,0 +1,263 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Nike Sports Shoes",
+      "price": 2999,
+      "old": 4999,
+      "cat": "Footwear",
+      "rating": "★★★★☆",
+      "off": "40%",
+      "img": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700"
+    },
+    {
+      "id": 2,
+      "name": "Smartphone",
+      "price": 15999,
+      "old": 19999,
+      "cat": "Electronics",
+      "rating": "★★★★★",
+      "off": "20%",
+      "img": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=700"
+    },
+    {
+      "id": 3,
+      "name": "Wireless Headphones",
+      "price": 1999,
+      "old": 3999,
+      "cat": "Electronics",
+      "rating": "★★★★★",
+      "off": "50%",
+      "img": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700"
+    },
+    {
+      "id": 4,
+      "name": "Smart Watch",
+      "price": 4999,
+      "old": 7999,
+      "cat": "Accessories",
+      "rating": "★★★★☆",
+      "off": "35%",
+      "img": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700"
+    },
+    {
+      "id": 5,
+      "name": "Ladies Handbag",
+      "price": 1499,
+      "old": 2499,
+      "cat": "Fashion",
+      "rating": "★★★★☆",
+      "off": "40%",
+      "img": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=700"
+    },
+    {
+      "id": 6,
+      "name": "Sunglasses",
+      "price": 799,
+      "old": 1499,
+      "cat": "Accessories",
+      "rating": "★★★★☆",
+      "off": "45%",
+      "img": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=700"
+    },
+    {
+      "id": 7,
+      "name": "Men's Jacket",
+      "price": 1999,
+      "old": 2999,
+      "cat": "Fashion",
+      "rating": "★★★★★",
+      "off": "33%",
+      "img": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=700"
+    },
+    {
+      "id": 8,
+      "name": "Running Shoes",
+      "price": 2499,
+      "old": 3999,
+      "cat": "Footwear",
+      "rating": "★★★★☆",
+      "off": "38%",
+      "img": "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=700"
+    },
+    {
+      "id": 9,
+      "name": "Digital Camera",
+      "price": 25999,
+      "old": 31999,
+      "cat": "Electronics",
+      "rating": "★★★★★",
+      "off": "19%",
+      "img": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=700"
+    },
+    {
+      "id": 10,
+      "name": "Ladies Watch",
+      "price": 2999,
+      "old": 4499,
+      "cat": "Accessories",
+      "rating": "★★★★☆",
+      "off": "33%",
+      "img": "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=700"
+    },
+    {
+      "id": 11,
+      "name": "Casual T-Shirt",
+      "price": 699,
+      "old": 999,
+      "cat": "Fashion",
+      "rating": "★★★★☆",
+      "off": "30%",
+      "img": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700"
+    },
+    {
+      "id": 12,
+      "name": "Bluetooth Speaker",
+      "price": 1799,
+      "old": 2499,
+      "cat": "Electronics",
+      "rating": "★★★★★",
+      "off": "28%",
+      "img": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=700"
+    }
+  ],
+  "users": [
+    {
+      "id": "95f0b453-c365-46ec-8e73-c9d1d38c43c0",
+      "name": "srinivasa",
+      "email": "srinivasa@gmail.com",
+      "passwordHash": "74c36ddf659c967bdb3c413353b69cd2:2d8cb66e87f37885aa84a75dcbcdc766e93f94c0405ac1b20e95bf6f2b76d010f2823a9dd0a7bacbd896b1749c04989c54c16eee45c2d73450ed35b02e4da51c",
+      "createdAt": "2026-12-09T15:35:14.506Z"
+    },
+    {
+      "id": "65798452-1c64-4649-a887-6c81b6c6b211",
+      "name": "nagu",
+      "email": "nagu@gmail.com",
+      "passwordHash": "6e93b1ddd1a103530452b437751d5d2b:e40c252c09eeb35cc0fe232cc87cd0ea9f4f85b9bca49ed9e0203a1d1ab45eca344b31dcfb0003d9a10d9ffd88a0068a10157da035284b1758545342229f2cf6",
+      "createdAt": "2026-12-10T03:36:16.825Z"
+    }
+  ],
+  "sessions": {
+    "b05b94e8d3db8cd30aa53d8085ab95e3ed9d0306028fede5": {
+      "email": "nagu@gmail.com",
+      "createdAt": "2026-12-10T03:36:16.825Z"
+    }
+  },
+  "carts": {
+    "user:srinivasa@gmail.com": [],
+    "user:nagu@gmail.com": []
+  },
+  "orders": [
+    {
+      "orderId": "SK73820045",
+      "ownerKey": "user:nagu@gmail.com",
+      "userEmail": "nagu@gmail.com",
+      "items": [
+        {
+          "id": 10,
+          "name": "Ladies Watch",
+          "price": 2999,
+          "old": 4499,
+          "cat": "Accessories",
+          "rating": "★★★★☆",
+          "off": "33%",
+          "img": "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=700",
+          "qty": 1,
+          "total": 2999
+        }
+      ],
+      "subtotal": 2999,
+      "delivery": 0,
+      "grandTotal": 2999,
+      "paymentMethod": "Cash on Delivery",
+      "address": {
+        "fullName": "nagu",
+        "mobile": "9986753341",
+        "email": "nagu@gmail.com",
+        "pincode": "588934",
+        "state": "Andhra Pradesh",
+        "city": "kakinada",
+        "house": "3-66",
+        "street": "thurangi",
+        "landmark": "petrolbunk",
+        "addressType": "Home"
+      },
+      "status": "Confirmed",
+      "createdAt": "2026-12-10T03:37:00.045Z"
+    },
+    {
+      "orderId": "SK30669623",
+      "ownerKey": "user:srinivasa@gmail.com",
+      "userEmail": "srinivasa@gmail.com",
+      "items": [
+        {
+          "id": 10,
+          "name": "Ladies Watch",
+          "price": 2999,
+          "old": 4499,
+          "cat": "Accessories",
+          "rating": "★★★★☆",
+          "off": "33%",
+          "img": "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=700",
+          "qty": 1,
+          "total": 2999
+        }
+      ],
+      "subtotal": 2999,
+      "delivery": 0,
+      "grandTotal": 2999,
+      "paymentMethod": "Cash on Delivery",
+      "address": {
+        "fullName": "srinivasa",
+        "mobile": "9986753341",
+        "email": "srinivasa@gmail.com",
+        "pincode": "533211",
+        "state": "Andhra Pradesh",
+        "city": "kakinada",
+        "house": "3-66",
+        "street": "thurangi",
+        "landmark": "petrolbunk",
+        "addressType": "Home"
+      },
+      "status": "Confirmed",
+      "createdAt": "2026-12-09T15:37:49.623Z"
+    },
+    {
+      "orderId": "SK30612950",
+      "ownerKey": "user:srinivasa@gmail.com",
+      "userEmail": "srinivasa@gmail.com",
+      "items": [
+        {
+          "id": 10,
+          "name": "Ladies Watch",
+          "price": 2999,
+          "old": 4499,
+          "cat": "Accessories",
+          "rating": "★★★★☆",
+          "off": "33%",
+          "img": "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=700",
+          "qty": 1,
+          "total": 2999
+        }
+      ],
+      "subtotal": 2999,
+      "delivery": 0,
+      "grandTotal": 2999,
+      "paymentMethod": "PhonePe",
+      "address": {
+        "fullName": "srinivasa",
+        "mobile": "9986753341",
+        "email": "srinivasa@gmail.com",
+        "pincode": "533211",
+        "state": "Andhra Pradesh",
+        "city": "kakinada",
+        "house": "3-66",
+        "street": "thurangi",
+        "landmark": "petrolbunk",
+        "addressType": "Home"
+      },
+      "status": "Confirmed",
+      "createdAt": "2026-12-09T15:36:52.950Z"
+    }
+  ]
+}

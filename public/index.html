@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopKart - Online Shopping</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#f5f6fa;
+ font-family:Arial,sans-serif;
+ color:#222;
+}
+
+.navbar{background:#131921;padding:15px}
+.navbar-brand{font-size:30px;font-weight:bold;color:#ff9900!important}
+.nav-link{color:white!important;margin:0 10px}
+.search-box{max-width:480px;width:100%}
+.search-btn{background:#ff9900;color:#111;border:0;font-weight:bold}
+.search-btn:hover{background:#e68a00;color:#111}
+.cart-count{background:#ff9900;color:#111;border-radius:50%;padding:3px 8px;font-size:13px}
+
+.hero{
+ min-height:400px;
+ background:linear-gradient(90deg,rgba(0,0,0,.75),rgba(0,0,0,.1)),
+ url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1600');
+ background-size:cover;
+ background-position:center;
+ display:flex;
+ align-items:center;
+ color:white;
+ padding:50px 8%;
+}
+
+.hero h1{font-size:55px;font-weight:bold}
+.hero p{font-size:22px}
+
+.shop-btn{
+ background:#ff9900;
+ color:#111;
+ border:0;
+ padding:13px 30px;
+ border-radius:30px;
+ font-weight:bold;
+}
+
+.section-title{
+ font-weight:bold;
+ text-align:center;
+ margin:45px 0 30px;
+}
+
+.category-btn{
+ border:1px solid #ddd;
+ background:white;
+ padding:10px 20px;
+ border-radius:25px;
+ margin:5px;
+ cursor:pointer;
+}
+
+.category-btn.active,.category-btn:hover{
+ background:#131921;
+ color:white;
+}
+
+.product-card{
+ background:white;
+ border-radius:15px;
+ overflow:hidden;
+ box-shadow:0 5px 20px rgba(0,0,0,.08);
+ transition:.3s;
+ height:100%;
+}
+
+.product-card:hover{transform:translateY(-7px)}
+
+.product-card img{
+ width:100%;
+ height:220px;
+ object-fit:cover;
+}
+
+.product-info{padding:18px}
+.product-title{font-size:18px;font-weight:bold}
+.rating{color:#ff9900}
+.price{color:#e63946;font-size:24px;font-weight:bold}
+.old-price{text-decoration:line-through;color:gray;margin-left:8px}
+.discount{background:#e63946;color:white;padding:5px 10px;border-radius:5px;font-size:12px}
+.delivery{color:green;font-size:13px;margin-top:8px}
+
+.btn-cart,.btn-buy{
+ width:100%;
+ padding:10px;
+ border:0;
+ border-radius:25px;
+ margin-top:10px;
+ font-weight:bold;
+}
+
+.btn-cart{background:#ffd814}
+.btn-buy{background:#ff9900;color:white}
+
+.cart-section,.payment-box,.login-box,.address-box{
+ background:white;
+ padding:25px;
+ border-radius:15px;
+ box-shadow:0 5px 20px rgba(0,0,0,.07);
+}
+
+.cart-img{
+ width:65px;
+ height:65px;
+ object-fit:cover;
+ border-radius:8px;
+}
+
+.qty-btn{
+ border:1px solid #ddd;
+ background:white;
+ padding:3px 10px;
+}
+
+.address-box .form-control,
+.address-box .form-select{
+ padding:11px;
+ border-radius:8px;
+}
+
+.address-btn{
+ background:#131921;
+ color:white;
+ padding:12px 25px;
+ border:0;
+ border-radius:8px;
+ font-weight:bold;
+}
+
+.payment-option{
+ border:2px solid #ddd;
+ border-radius:12px;
+ padding:15px;
+ cursor:pointer;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin-bottom:12px;
+ transition:.2s;
+}
+
+.payment-option.selected{
+ border-color:#16803c;
+ background:#f0fff4;
+}
+
+.payment-option input{accent-color:#16803c}
+.payment-option i{font-size:27px}
+
+.pay-button{
+ background:#16803c;
+ color:white;
+ border:0;
+ width:100%;
+ padding:14px;
+ border-radius:10px;
+ font-weight:bold;
+}
+
+footer{
+ background:#131921;
+ color:white;
+ padding:35px;
+ text-align:center;
+ margin-top:50px;
+}
+
+footer a{color:#ff9900;text-decoration:none}
+
+#emptyCart{
+ text-align:center;
+ padding:30px;
+ color:gray;
+}
+
+.search-status{
+ display:none;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ background:white;
+ padding:12px 18px;
+ border-radius:10px;
+ margin-bottom:20px;
+ box-shadow:0 3px 10px rgba(0,0,0,.05);
+}
+
+.empty-products{
+ background:white;
+ border-radius:15px;
+ padding:40px 20px;
+ text-align:center;
+ color:#666;
+ box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+.toast-banner{
+ position:fixed;
+ bottom:20px;
+ right:20px;
+ z-index:1080;
+ background:#131921;
+ color:white;
+ padding:12px 18px;
+ border-radius:10px;
+ box-shadow:0 8px 24px rgba(0,0,0,.2);
+ display:none;
+}
+
+.auth-toggle-link{
+ color:#0d6efd;
+ cursor:pointer;
+ text-decoration:underline;
+ background:none;
+ border:0;
+ padding:0;
+}
+
+@media(max-width:768px){
+ .hero h1{font-size:36px}
+ .hero{min-height:300px}
+ .search-box{width:100%;margin:15px 0}
+ .navbar-nav{flex-direction:row;flex-wrap:wrap}
+ .nav-link{font-size:14px;margin:5px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+<div class="container">
+
+<a class="navbar-brand" href="#">ShopKart</a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="nav">
+
+<form class="d-flex mx-auto search-box" id="searchForm" onsubmit="handleSearchSubmit(event)">
+<div class="input-group">
+<input id="search" type="search" class="form-control" placeholder="Search products (e.g. Smartphone, Shoes, Watch)..." autocomplete="off">
+<button class="btn search-btn" type="submit" aria-label="Search products">
+<i class="bi bi-search"></i> Search
+</button>
+</div>
+</form>
+
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+<li class="nav-item"><a class="nav-link" href="#login" id="navAuthLink">Login</a></li>
+<li class="nav-item">
+<a class="nav-link" href="#cart">
+<i class="bi bi-cart3"></i> Cart
+<span class="cart-count" id="cartCount">0</span>
+</a>
+</li>
+</ul>
+
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+<div>
+<h1>Big Billion Sale!</h1>
+<p>Discover Amazing Products at Amazing Prices.</p>
+<h3>UP TO 70% OFF</h3>
+
+<button class="shop-btn mt-3" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+Shop Now <i class="bi bi-arrow-right"></i>
+</button>
+</div>
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="container">
+<h2 class="section-title">Shop By Category</h2>
+
+<div class="text-center" id="categoryButtons">
+<button class="category-btn active" data-category="All" onclick="filterProducts('All',this)">All</button>
+<button class="category-btn" data-category="Electronics" onclick="filterProducts('Electronics',this)">Electronics</button>
+<button class="category-btn" data-category="Fashion" onclick="filterProducts('Fashion',this)">Fashion</button>
+<button class="category-btn" data-category="Accessories" onclick="filterProducts('Accessories',this)">Accessories</button>
+<button class="category-btn" data-category="Footwear" onclick="filterProducts('Footwear',this)">Footwear</button>
+</div>
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="container" id="products">
+<h2 class="section-title" id="productsHeading">Trending Products</h2>
+<div id="searchStatus" class="search-status">
+<span id="searchStatusText"></span>
+<button type="button" class="btn btn-sm btn-outline-dark" onclick="clearSearch()">Clear Search</button>
+</div>
+<div class="row g-4" id="productList"></div>
+</section>
+
+<!-- LOGIN -->
+
+<section class="container mt-5" id="login">
+
+<h2 class="section-title">Customer Login</h2>
+
+<div class="row justify-content-center">
+<div class="col-md-5">
+
+<div class="login-box">
+
+<div id="authFormContainer">
+<h4 class="text-center mb-4" id="authTitle">Welcome to ShopKart</h4>
+
+<form id="authForm" onsubmit="submitAuth(event)">
+
+<div class="mb-3" id="registerNameGroup" style="display:none">
+<label class="form-label">Full Name</label>
+<input type="text" id="authName" class="form-control" placeholder="Enter full name">
+</div>
+
+<div class="mb-3">
+<label class="form-label">Email Address</label>
+<input type="email" id="email" class="form-control" placeholder="Enter email" required>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Password</label>
+<input type="password" id="password" class="form-control" placeholder="Enter password" required minlength="4">
+</div>
+
+<div id="authAlert" class="alert py-2 small" style="display:none"></div>
+
+<button class="btn btn-dark w-100" id="authSubmitBtn">Login</button>
+
+<p class="text-center mt-3 mb-0" id="authSwitchText">
+New Customer? <button type="button" class="auth-toggle-link" onclick="toggleAuthMode()">Register here</button>
+</p>
+
+</form>
+</div>
+
+<div id="loggedInBox" style="display:none" class="text-center">
+<i class="bi bi-person-check-fill text-success" style="font-size:42px"></i>
+<h4 class="mt-2 mb-1" id="loggedInName">Customer</h4>
+<p class="text-muted mb-3" id="loggedInEmail"></p>
+<button type="button" class="btn btn-outline-danger w-100" onclick="logoutUser()">Logout</button>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- CART -->
+
+<section class="container mt-5" id="cart">
+
+<h2 class="section-title">Shopping Cart <i class="bi bi-cart3"></i></h2>
+
+<div class="cart-section">
+
+<div class="table-responsive">
+<table class="table align-middle">
+
+<thead class="table-dark">
+<tr>
+<th>Product</th>
+<th>Name</th>
+<th>Price</th>
+<th>Quantity</th>
+<th>Total</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="cartItems"></tbody>
+</table>
+</div>
+
+<div id="emptyCart">Your shopping cart is empty.</div>
+
+<div class="text-end mt-4">
+
+<h4>Subtotal: <span id="subtotal">₹0</span></h4>
+<h4>Delivery: <span id="deliveryCharge">₹0</span></h4>
+<h3 class="text-danger">Grand Total: <span id="grandTotal">₹0</span></h3>
+
+<button class="btn btn-warning mt-3 px-4" onclick="goToPayment()">
+Proceed to Checkout <i class="bi bi-arrow-right"></i>
+</button>
+
+</div>
+</div>
+</section>
+
+<!-- DELIVERY ADDRESS -->
+
+<section class="container mt-5" id="address">
+
+<h2 class="section-title">
+<i class="bi bi-geo-alt-fill"></i> Delivery Address
+</h2>
+
+<div class="row justify-content-center">
+<div class="col-md-8">
+
+<div class="address-box">
+
+<h4 class="mb-4">Enter Your Delivery Details</h4>
+
+<form id="addressForm">
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Full Name *</label>
+<input type="text" class="form-control" id="fullName" placeholder="Enter full name" required>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Mobile Number *</label>
+<input type="tel" class="form-control" id="mobile" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" maxlength="10" required>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Email Address *</label>
+<input type="email" class="form-control" id="addressEmail" placeholder="Enter email" required>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">PIN Code *</label>
+<input type="text" class="form-control" id="pincode" placeholder="6-digit PIN code" pattern="[0-9]{6}" maxlength="6" required>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">State *</label>
+<select class="form-select" id="state" required>
+<option value="">Select State</option>
+<option>Andhra Pradesh</option>
+<option>Telangana</option>
+<option>Tamil Nadu</option>
+<option>Karnataka</option>
+<option>Kerala</option>
+<option>Maharashtra</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">City / District *</label>
+<input type="text" class="form-control" id="city" placeholder="Enter city or district" required>
+</div>
+
+<div class="col-12 mb-3">
+<label class="form-label">House No. / Building Name *</label>
+<input type="text" class="form-control" id="house" placeholder="Enter house number" required>
+</div>
+
+<div class="col-12 mb-3">
+<label class="form-label">Street / Area / Village *</label>
+<input type="text" class="form-control" id="street" placeholder="Enter street or area" required>
+</div>
+
+<div class="col-12 mb-3">
+<label class="form-label">Landmark</label>
+<input type="text" class="form-control" id="landmark" placeholder="Nearby landmark (optional)">
+</div>
+
+<div class="col-12 mb-3">
+<label class="form-label">Address Type</label>
+<select class="form-select" id="addressType">
+<option>Home</option>
+<option>Work</option>
+<option>Other</option>
+</select>
+</div>
+
+</div>
+
+<p class="text-muted small">
+* All required fields must be filled.
+</p>
+
+<button type="button" class="address-btn" onclick="continueToPayment()">
+Continue to Payment <i class="bi bi-arrow-right"></i>
+</button>
+
+</form>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PAYMENT -->
+
+<section class="container mt-5 mb-5" id="payment">
+
+<h2 class="section-title">Secure Payment</h2>
+
+<div class="row justify-content-center">
+<div class="col-md-7">
+
+<div class="payment-box">
+
+<h4 class="mb-4">Select Payment Method</h4>
+
+<div class="payment-option selected" onclick="selectPayment(this,'Google Pay')">
+<input type="radio" name="payment" checked>
+<i class="bi bi-google" style="color:#4285f4"></i>
+<div>
+<strong>Google Pay</strong>
+<div class="text-muted small">Pay using Google Pay UPI</div>
+</div>
+</div>
+
+<div class="payment-option" onclick="selectPayment(this,'PhonePe')">
+<input type="radio" name="payment">
+<i class="bi bi-phone" style="color:#5f259f"></i>
+<div>
+<strong>PhonePe</strong>
+<div class="text-muted small">Pay using PhonePe UPI</div>
+</div>
+</div>
+
+<div class="payment-option" onclick="selectPayment(this,'Paytm')">
+<input type="radio" name="payment">
+<i class="bi bi-wallet2" style="color:#00a8e0"></i>
+<div>
+<strong>Paytm</strong>
+<div class="text-muted small">Pay using Paytm</div>
+</div>
+</div>
+
+<div class="payment-option" onclick="selectPayment(this,'UPI ID')">
+<input type="radio" name="payment">
+<i class="bi bi-qr-code" style="color:green"></i>
+<div>
+<strong>Other UPI</strong>
+<div class="text-muted small">UPI ID / QR payment</div>
+</div>
+</div>
+
+<div class="payment-option" onclick="selectPayment(this,'Cash on Delivery')">
+<input type="radio" name="payment">
+<i class="bi bi-cash-coin" style="color:green"></i>
+<div>
+<strong>Cash on Delivery</strong>
+<div class="text-muted small">Pay when your order arrives</div>
+</div>
+</div>
+
+<div id="upiDetails" class="mb-3" style="display:none">
+<label class="form-label">UPI ID (Demo only)</label>
+<input type="text" class="form-control" placeholder="example@upi" id="upiId">
+</div>
+
+<div class="border-top pt-3 mt-3">
+
+<h5>Order Amount: <span class="text-danger" id="paymentTotal">₹0</span></h5>
+
+<button class="pay-button mt-3" id="placeOrderBtn" onclick="placeOrder()">
+<i class="bi bi-shield-check"></i> Place Order
+</button>
+
+<p class="text-muted small text-center mt-3">
+Demo checkout only. No real payment will be collected.
+</p>
+
+</div>
+
+<div id="orderMessage" class="alert alert-success mt-3" style="display:none"></div>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h3>ShopKart</h3>
+<p>Your Favourite Online Shopping Destination</p>
+<p>Home | Products | Login | Cart</p>
+
+<p>
+<i class="bi bi-instagram"></i>
+<i class="bi bi-facebook"></i>
+<i class="bi bi-whatsapp"></i>
+</p>
+
+<p>© 2026 ShopKart. All Rights Reserved.</p>
+
+</footer>
+
+<div id="toastBanner" class="toast-banner"></div>
+
+<script>
+const CLIENT_ID_KEY = "shopkart_client_id";
+const AUTH_TOKEN_KEY = "shopkart_auth_token";
+
+function getClientId() {
+ let id = localStorage.getItem(CLIENT_ID_KEY);
+ if (!id) {
+  id = "sk_" + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+  localStorage.setItem(CLIENT_ID_KEY, id);
+ }
+ return id;
+}
+
+function getAuthToken() {
+ return localStorage.getItem(AUTH_TOKEN_KEY) || "";
+}
+
+async function apiFetch(url, options = {}) {
+ const headers = {
+  "Content-Type": "application/json",
+  "X-Client-Id": getClientId(),
+  ...(options.headers || {})
+ };
+ const token = getAuthToken();
+ if (token) {
+  headers["Authorization"] = `Bearer ${token}`;
+ }
+ const response = await fetch(url, { ...options, headers });
+ const data = await response.json().catch(() => ({}));
+ if (!response.ok) {
+  throw new Error(data.error || "Request failed");
+ }
+ return data;
+}
+
+const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+ "&": "&amp;",
+ "<": "&lt;",
+ ">": "&gt;",
+ '"': "&quot;",
+ "'": "&#39;"
+}[c]));
+
+let currentCategory = "All";
+let currentSearch = "";
+let selectedPayment = "Google Pay";
+let cartState = { items: [], itemCount: 0, subtotal: 0, delivery: 0, grandTotal: 0 };
+let isRegisterMode = false;
+let searchDebounceTimer = null;
+let searchRequestCounter = 0;
+
+function showToast(msg) {
+ const banner = document.getElementById("toastBanner");
+ banner.textContent = msg;
+ banner.style.display = "block";
+ clearTimeout(showToast._timer);
+ showToast._timer = setTimeout(() => {
+  banner.style.display = "none";
+ }, 2200);
+}
+
+// PRODUCTS & SEARCH (BACKEND-DRIVEN)
+
+function displayProducts(items, searchQuery = "") {
+ const list = document.getElementById("productList");
+ const statusBar = document.getElementById("searchStatus");
+ const statusText = document.getElementById("searchStatusText");
+ const heading = document.getElementById("productsHeading");
+
+ if (searchQuery) {
+  heading.textContent = "Search Results";
+  statusBar.style.display = "flex";
+  statusText.innerHTML = `Showing <strong>${items.length}</strong> result${items.length === 1 ? "" : "s"} for "<strong>${safe(searchQuery)}</strong>"`;
+ } else {
+  heading.textContent = currentCategory === "All" ? "Trending Products" : `${currentCategory} Products`;
+  statusBar.style.display = "none";
+ }
+
+ if (!items.length) {
+  list.innerHTML = `
+   <div class="col-12">
+    <div class="empty-products">
+     <i class="bi bi-search" style="font-size:38px;color:#ff9900"></i>
+     <h4 class="mt-3">No products found${searchQuery ? ` for "${safe(searchQuery)}"` : ""}</h4>
+     <p class="mb-3">Try searching for another product name like Smartphone, Shoes, Watch, or Headphones.</p>
+     <button class="btn btn-dark" onclick="clearSearch()">Show All Products</button>
+    </div>
+   </div>`;
+  return;
+ }
+
+ list.innerHTML = items.map(p => `
+  <div class="col-12 col-sm-6 col-lg-3">
+   <div class="product-card">
+    <div class="position-relative">
+     <span class="discount position-absolute top-0 start-0 m-3">${safe(p.off)} OFF</span>
+     <img src="${safe(p.img)}" alt="${safe(p.name)}" loading="lazy">
+    </div>
+    <div class="product-info">
+     <div class="product-title">${safe(p.name)}</div>
+     <div class="rating">${safe(p.rating)}</div>
+     <div>
+      <span class="price">₹${Number(p.price).toLocaleString("en-IN")}</span>
+      <span class="old-price">₹${Number(p.old).toLocaleString("en-IN")}</span>
+     </div>
+     <div class="delivery">
+      <i class="bi bi-truck"></i> Free Delivery
+     </div>
+     <button class="btn-cart" onclick="addToCart(${p.id})">
+      <i class="bi bi-cart-plus"></i> Add To Cart
+     </button>
+     <button class="btn-buy" onclick="buyNow(${p.id})">
+      Buy Now
+     </button>
+    </div>
+   </div>
+  </div>`).join("");
+}
+
+async function fetchProducts(search = currentSearch, category = currentCategory) {
+ const requestId = ++searchRequestCounter;
+ const params = new URLSearchParams();
+ if (search.trim()) params.set("search", search.trim());
+ if (category) params.set("category", category);
+
+ try {
+  const data = await apiFetch(`/api/products?${params.toString()}`);
+  if (requestId !== searchRequestCounter) return;
+  displayProducts(data.products || [], search.trim());
+ } catch (err) {
+  console.error("Failed to fetch products:", err);
+ }
+}
+
+function setActiveCategoryButton(category) {
+ document.querySelectorAll(".category-btn").forEach(btn => {
+  btn.classList.toggle("active", btn.dataset.category === category);
+ });
+}
+
+function filterProducts(category, button) {
+ currentCategory = category;
+ setActiveCategoryButton(category);
+ if (button) button.classList.add("active");
+ fetchProducts(currentSearch, currentCategory);
+}
+
+function clearSearch() {
+ const input = document.getElementById("search");
+ input.value = "";
+ currentSearch = "";
+ currentCategory = "All";
+ setActiveCategoryButton("All");
+ fetchProducts("", "All");
+}
+
+function handleSearchSubmit(event) {
+ event.preventDefault();
+ clearTimeout(searchDebounceTimer);
+ const value = document.getElementById("search").value.trim();
+ currentSearch = value;
+ currentCategory = "All";
+ setActiveCategoryButton("All");
+ fetchProducts(currentSearch, "All").then(() => {
+  document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+ });
+}
+
+document.getElementById("search").addEventListener("input", function () {
+ const value = this.value.trim();
+ currentSearch = value;
+ // Search across all products so any searched product always appears
+ currentCategory = "All";
+ setActiveCategoryButton("All");
+
+ clearTimeout(searchDebounceTimer);
+ searchDebounceTimer = setTimeout(() => {
+  fetchProducts(currentSearch, "All");
+ }, 120);
+});
+
+// CART (BACKEND-PERSISTED)
+
+function renderCart(cartData) {
+ cartState = cartData || { items: [], itemCount: 0, subtotal: 0, delivery: 0, grandTotal: 0 };
+ const tbody = document.getElementById("cartItems");
+
+ if (!cartState.items.length) {
+  tbody.innerHTML = "";
+ } else {
+  tbody.innerHTML = cartState.items.map(p => `
+   <tr>
+    <td><img class="cart-img" src="${safe(p.img)}" alt="${safe(p.name)}"></td>
+    <td>${safe(p.name)}</td>
+    <td>₹${Number(p.price).toLocaleString("en-IN")}</td>
+    <td>
+     <button class="qty-btn" onclick="changeQty(${p.id},-1)">−</button>
+     ${p.qty}
+     <button class="qty-btn" onclick="changeQty(${p.id},1)">+</button>
+    </td>
+    <td>₹${Number(p.total).toLocaleString("en-IN")}</td>
+    <td>
+     <button class="btn btn-danger btn-sm" onclick="removeItem(${p.id})">
+      <i class="bi bi-trash"></i>
+     </button>
+    </td>
+   </tr>`).join("");
+ }
+
+ document.getElementById("cartCount").innerText = cartState.itemCount;
+ document.getElementById("subtotal").innerText = "₹" + Number(cartState.subtotal).toLocaleString("en-IN");
+ document.getElementById("deliveryCharge").innerText = "₹" + Number(cartState.delivery).toLocaleString("en-IN");
+ document.getElementById("grandTotal").innerText = "₹" + Number(cartState.grandTotal).toLocaleString("en-IN");
+ document.getElementById("paymentTotal").innerText = "₹" + Number(cartState.grandTotal).toLocaleString("en-IN");
+ document.getElementById("emptyCart").style.display = cartState.items.length ? "none" : "block";
+}
+
+async function loadCart() {
+ try {
+  const data = await apiFetch("/api/cart");
+  renderCart(data);
+ } catch (err) {
+  console.error("Failed to load cart:", err);
+ }
+}
+
+async function addToCart(id) {
+ try {
+  const data = await apiFetch("/api/cart", {
+   method: "POST",
+   body: JSON.stringify({ productId: id, qty: 1 })
+  });
+  renderCart(data);
+  showToast("Added to cart!");
+ } catch (err) {
+  alert(err.message);
+ }
+}
+
+async function buyNow(id) {
+ await addToCart(id);
+ goToPayment();
+}
+
+async function changeQty(id, amount) {
+ try {
+  const data = await apiFetch(`/api/cart/${id}`, {
+   method: "PATCH",
+   body: JSON.stringify({ delta: amount })
+  });
+  renderCart(data);
+ } catch (err) {
+  alert(err.message);
+ }
+}
+
+async function removeItem(id) {
+ try {
+  const data = await apiFetch(`/api/cart/${id}`, {
+   method: "DELETE"
+  });
+  renderCart(data);
+ } catch (err) {
+  alert(err.message);
+ }
+}
+
+// CHECKOUT & ADDRESS
+
+function goToPayment() {
+ if (!cartState.items.length) {
+  alert("Please add products to your cart first!");
+  return;
+ }
+ document.getElementById("address").scrollIntoView({ behavior: "smooth" });
+}
+
+function continueToPayment() {
+ const form = document.getElementById("addressForm");
+ if (!form.checkValidity()) {
+  form.reportValidity();
+  return;
+ }
+ document.getElementById("payment").scrollIntoView({ behavior: "smooth" });
+}
+
+function selectPayment(element, method) {
+ selectedPayment = method;
+ document.querySelectorAll(".payment-option").forEach(el => {
+  el.classList.remove("selected");
+  el.querySelector("input").checked = false;
+ });
+ element.classList.add("selected");
+ element.querySelector("input").checked = true;
+ document.getElementById("upiDetails").style.display = method === "UPI ID" ? "block" : "none";
+}
+
+async function placeOrder() {
+ if (!cartState.items.length) {
+  alert("Your cart is empty!");
+  return;
+ }
+
+ const form = document.getElementById("addressForm");
+ if (!form.checkValidity()) {
+  alert("Please enter your delivery address first!");
+  document.getElementById("address").scrollIntoView({ behavior: "smooth" });
+  form.reportValidity();
+  return;
+ }
+
+ const upiId = document.getElementById("upiId").value.trim();
+ if (selectedPayment === "UPI ID" && !upiId) {
+  alert("Please enter a UPI ID for this demo.");
+  return;
+ }
+
+ const payload = {
+  paymentMethod: selectedPayment,
+  upiId,
+  address: {
+   fullName: document.getElementById("fullName").value.trim(),
+   mobile: document.getElementById("mobile").value.trim(),
+   email: document.getElementById("addressEmail").value.trim(),
+   pincode: document.getElementById("pincode").value.trim(),
+   state: document.getElementById("state").value,
+   city: document.getElementById("city").value.trim(),
+   house: document.getElementById("house").value.trim(),
+   street: document.getElementById("street").value.trim(),
+   landmark: document.getElementById("landmark").value.trim(),
+   addressType: document.getElementById("addressType").value
+  }
+ };
+
+ const btn = document.getElementById("placeOrderBtn");
+ btn.disabled = true;
+
+ try {
+  const data = await apiFetch("/api/orders", {
+   method: "POST",
+   body: JSON.stringify(payload)
+  });
+
+  const order = data.order;
+  const addr = order.address;
+  const message = document.getElementById("orderMessage");
+
+  message.innerHTML = `
+   <h5><i class="bi bi-check-circle-fill"></i> Order Placed Successfully!</h5>
+   <hr>
+   <p><strong>Order ID:</strong> ${safe(order.orderId)}</p>
+   <p><strong>Payment Method:</strong> ${safe(order.paymentMethod)}</p>
+   <p><strong>Order Amount:</strong> ₹${Number(order.grandTotal).toLocaleString("en-IN")}</p>
+   <hr>
+   <h5>Delivery Address</h5>
+   <p><strong>Name:</strong> ${safe(addr.fullName)}</p>
+   <p><strong>Mobile:</strong> ${safe(addr.mobile)}</p>
+   <p><strong>Email:</strong> ${safe(addr.email)}</p>
+   <p><strong>Address:</strong>
+    ${safe(addr.house)},
+    ${safe(addr.street)}${addr.landmark ? ", " + safe(addr.landmark) : ""},
+    ${safe(addr.city)},
+    ${safe(addr.state)} -
+    ${safe(addr.pincode)}
+   </p>
+   <p><strong>Address Type:</strong> ${safe(addr.addressType)}</p>
+   <hr>
+   <p class="text-success mb-1">Your order has been confirmed and saved on the server!</p>
+   <p class="mb-0 small text-muted">Status: ${safe(order.status)}</p>
+  `;
+
+  message.style.display = "block";
+  renderCart(data.cart);
+  message.scrollIntoView({ behavior: "smooth", block: "center" });
+ } catch (err) {
+  alert(err.message);
+ } finally {
+  btn.disabled = false;
+ }
+}
+
+// AUTHENTICATION (BACKEND-CONNECTED)
+
+function showAuthAlert(message, isError = true) {
+ const alertBox = document.getElementById("authAlert");
+ alertBox.className = `alert py-2 small ${isError ? "alert-danger" : "alert-success"}`;
+ alertBox.textContent = message;
+ alertBox.style.display = "block";
+}
+
+function toggleAuthMode() {
+ isRegisterMode = !isRegisterMode;
+ document.getElementById("authAlert").style.display = "none";
+ document.getElementById("registerNameGroup").style.display = isRegisterMode ? "block" : "none";
+ document.getElementById("authName").required = isRegisterMode;
+ document.getElementById("authTitle").textContent = isRegisterMode ? "Create ShopKart Account" : "Welcome to ShopKart";
+ document.getElementById("authSubmitBtn").textContent = isRegisterMode ? "Register" : "Login";
+ document.getElementById("authSwitchText").innerHTML = isRegisterMode
+  ? `Already have an account? <button type="button" class="auth-toggle-link" onclick="toggleAuthMode()">Login here</button>`
+  : `New Customer? <button type="button" class="auth-toggle-link" onclick="toggleAuthMode()">Register here</button>`;
+}
+
+function updateAuthUI(user) {
+ const formContainer = document.getElementById("authFormContainer");
+ const loggedInBox = document.getElementById("loggedInBox");
+ const navAuthLink = document.getElementById("navAuthLink");
+
+ if (user) {
+  formContainer.style.display = "none";
+  loggedInBox.style.display = "block";
+  document.getElementById("loggedInName").textContent = user.name;
+  document.getElementById("loggedInEmail").textContent = user.email;
+  navAuthLink.textContent = user.name.split(" ")[0];
+  const addrEmail = document.getElementById("addressEmail");
+  if (addrEmail && !addrEmail.value) addrEmail.value = user.email;
+  const fullName = document.getElementById("fullName");
+  if (fullName && !fullName.value) fullName.value = user.name;
+ } else {
+  formContainer.style.display = "block";
+  loggedInBox.style.display = "none";
+  navAuthLink.textContent = "Login";
+ }
+}
+
+async function submitAuth(event) {
+ event.preventDefault();
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+ const name = document.getElementById("authName").value.trim();
+
+ try {
+  const endpoint = isRegisterMode ? "/api/auth/register" : "/api/auth/login";
+  const body = isRegisterMode ? { name, email, password } : { email, password };
+  const data = await apiFetch(endpoint, {
+   method: "POST",
+   body: JSON.stringify(body)
+  });
+
+  localStorage.setItem(AUTH_TOKEN_KEY, data.token);
+  updateAuthUI(data.user);
+  await loadCart();
+  showToast(data.message);
+ } catch (err) {
+  showAuthAlert(err.message, true);
+ }
+}
+
+async function logoutUser() {
+ try {
+  await apiFetch("/api/auth/logout", { method: "POST" });
+ } catch (_) {}
+ localStorage.removeItem(AUTH_TOKEN_KEY);
+ updateAuthUI(null);
+ await loadCart();
+ showToast("Logged out");
+}
+
+async function checkSession() {
+ if (!getAuthToken()) {
+  updateAuthUI(null);
+  return;
+ }
+ try {
+  const data = await apiFetch("/api/auth/me");
+  updateAuthUI(data.user);
+ } catch (_) {
+  localStorage.removeItem(AUTH_TOKEN_KEY);
+  updateAuthUI(null);
+ }
+}
+
+// INITIAL LOAD
+(async function init() {
+ await checkSession();
+ await Promise.all([fetchProducts("", "All"), loadCart()]);
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
